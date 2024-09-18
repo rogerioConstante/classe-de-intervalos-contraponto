@@ -26,6 +26,10 @@ MuseScore {
       description: "Classe de Intervalos.\nPlugin para analisar e escrever os intervalos em exercícios de contraponto."
       version: "0.1"
 
+      //4.4 title: "Classe de Intervalos"
+      //4.4 thumbnailName: "Intervalos.png"
+      //4.4 categoryCode: "Contraponto"
+
       Component.onCompleted: {
         if (mscoreMajorVersion >= 4) {
             title = qsTr("Classe de Intervalos")
@@ -78,6 +82,17 @@ function mostraIntervalos() {
     	var int2 = vozes[x].nota[voz1]-vozes[x].nota[voz2];  // intervalo em semitons
         if (int2 < 0) { var int1 = int2pc(int2*-1); int2 = int2 * -1; }
              else { var int1 = int2pc(int2); };// classe de intervalos
+
+     // calcula intervalos compostos e indica qtd oitavas através de '. 12ªJ = 5'J; 17ªM = 3''M.
+  /*  if (int2 > 12) {
+      if (int2 < 127) {
+        var oitavas = Math.floor(int2/12);
+        for (var oit=0;oit<oitavas;oit++) {
+         int1 = int1 + "'";
+        };
+      };
+    };
+  */  // -------------------------------- fim do calculo intervalos compostos
    };
 
     if (x > 0 && int1 == intAnterior && vozes[x].nota[voz1] == vozes[x-1].nota[voz1]) { continue; } else { intAnterior = int1; };
