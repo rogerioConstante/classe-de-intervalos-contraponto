@@ -16,9 +16,8 @@
 //=========================================================================================\\
 
 import QtQuick 2.3
-import QtQuick.Controls 1.3
-import QtQuick.Dialogs 1.2
-import QtQuick.Window 2.1
+import QtQuick.Controls 2.15
+import Qt.labs.platform
 import MuseScore 3.0
 
 MuseScore {
@@ -82,17 +81,6 @@ function mostraIntervalos() {
     	var int2 = vozes[x].nota[voz1]-vozes[x].nota[voz2];  // intervalo em semitons
         if (int2 < 0) { var int1 = int2pc(int2*-1); int2 = int2 * -1; }
              else { var int1 = int2pc(int2); };// classe de intervalos
-
-     // calcula intervalos compostos e indica qtd oitavas através de '. 12ªJ = 5'J; 17ªM = 3''M.
-  /*  if (int2 > 12) {
-      if (int2 < 127) {
-        var oitavas = Math.floor(int2/12);
-        for (var oit=0;oit<oitavas;oit++) {
-         int1 = int1 + "'";
-        };
-      };
-    };
-  */  // -------------------------------- fim do calculo intervalos compostos
    };
 
     if (x > 0 && int1 == intAnterior && vozes[x].nota[voz1] == vozes[x-1].nota[voz1]) { continue; } else { intAnterior = int1; };
@@ -104,13 +92,13 @@ function mostraIntervalos() {
 
     var extraY =  (2 * (voz2 - voz1) - 2) - 1; // offset para posição eixo y de apresentação dos intervalos
 
-    if (x == 0 && vozes[1].nota.length > 2) { var nome = newElement(Element.STAFF_TEXT); // indica entre quais vozes são os intervalos, antes do primeiro intervalo
-                  nome.text = "(" + (voz1+1) + " e " + (voz2+1) + "):";
-                  nome.offsetX = - 6;
-                  nome.offsetY = 3 + extraY;
-                  nome.placement = 1;
-                  nome.autoplace = false;
-                  cursor.add(nome); };
+    // if (x == 0 && vozes[1].nota.length > 2) { var nome = newElement(Element.STAFF_TEXT); // indica entre quais vozes são os intervalos, antes do primeiro intervalo
+    //               nome.text = "(" + (voz1+1) + " e " + (voz2+1) + "):";
+    //               nome.offsetX = - 6;
+    //               nome.offsetY = 3 + extraY;
+    //               nome.placement = 1;
+    //               nome.autoplace = false;
+    //               cursor.add(nome); };
 
     var myText = newElement(Element.STAFF_TEXT);
         if ((!int1 && int1 !== 0) || int1 == "erro") { myText.text = ""; } else { myText.text = int1;};
