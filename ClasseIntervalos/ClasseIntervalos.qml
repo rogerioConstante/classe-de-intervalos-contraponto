@@ -1,5 +1,5 @@
 //=========================================================================================\\
-//  Classe Intervalos v0.1                                                                 \\
+//  Classe Intervalos v0.2                                                                 \\
 //                                                                                         \\
 //  Copyright (C)2024 Rogério Tavares Constante                                            \\
 //                                                                                         \\
@@ -23,7 +23,7 @@ import MuseScore 3.0
 MuseScore {
       menuPath: "Plugins.Contraponto.ClasseIntervalos"
       description: "Classe de Intervalos.\nPlugin para analisar e escrever os intervalos em exercícios de contraponto."
-      version: "0.1"
+      version: "0.2"
 
       //4.4 title: "Classe de Intervalos"
       //4.4 thumbnailName: "Intervalos.png"
