@@ -2,7 +2,7 @@
 
 Todas as versões estão disponíveis como *tags* no GitHub (aba **Tags**).
 
-## Após a v0.2 (ainda sem tag)
+## v0.3 — 2026-12-08
 
 - **Notas ligadas:** uma voz que continua soando por ligadura não é mais
   perdida nas posições seguintes. Antes, as classes ficavam em branco ou, se a

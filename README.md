@@ -4,7 +4,7 @@ Plugin para o **MuseScore Studio 4** que analisa exercícios de contraponto
 atonal e escreve na partitura as **classes de intervalos** entre as vozes,
 abaixo de cada pauta. Funciona com 2 ou mais vozes.
 
-**Versão atual:** 0.2 · [Histórico de versões](CHANGELOG.md) · Licença [GPL-3.0](LICENSE)
+**Versão atual:** 0.3 · [Histórico de versões](CHANGELOG.md) · Licença [GPL-3.0](LICENSE)
 
 ![Classes de intervalos escritas pelo plugin na partitura](https://github.com/user-attachments/assets/340cd47d-6243-46cf-a02a-d88458757e98)
 
