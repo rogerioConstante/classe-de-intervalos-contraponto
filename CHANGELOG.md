@@ -2,6 +2,12 @@
 
 Todas as versões estão disponíveis como *tags* no GitHub (aba **Tags**).
 
+## Após a v0.2 (ainda sem tag)
+
+- **Notas ligadas:** uma voz que continua soando por ligadura não é mais
+  perdida nas posições seguintes. Antes, as classes ficavam em branco ou, se a
+  voz perdida fosse uma do meio, eram escritas entre vozes erradas.
+
 ## v0.2 — 2026-08-17
 
 - Compatível com o MuseScore 4.4+ (QtQuick.Controls 2.15 / Qt.labs.platform).

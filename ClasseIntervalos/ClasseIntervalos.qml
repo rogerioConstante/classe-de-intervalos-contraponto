@@ -176,6 +176,7 @@ function carregarNotas() {
             var segmento = cursor.segment;
 
             var pausa = false;
+            var anterior = null; // último registro lido (mesmo quando não gera posição nova: ex. nota ligada), base para notas que se prolongam
 
            while (segmento && (processaTudo || segmento.tick < posFinal)) {
 
@@ -203,9 +204,9 @@ function carregarNotas() {
                        carregou = true;
                        continue;
             	  	    } else {
-                        vozes[seg].nota[voz] = vozes[seg-1].nota[voz];
-                        vozes[seg].tonal[voz] = vozes[seg-1].tonal[voz];
-                        vozes[seg].trilha[voz] = vozes[seg-1].trilha[voz];
+                        vozes[seg].nota[voz] = anterior.nota[voz];
+                        vozes[seg].tonal[voz] = anterior.tonal[voz];
+                        vozes[seg].trilha[voz] = anterior.trilha[voz];
                         vozes[seg].posição[voz] = segmento.tick;
                         vozes[seg].duração[voz] = segmento.elementAt(trilha).duration.ticks;
                         vozes[seg].objeto[voz] = segmento.elementAt(trilha).rest;
@@ -233,18 +234,18 @@ function carregarNotas() {
                    };
                  } else {
 
-                   if (vozes[seg-1]) {
+                   if (anterior) {
 
-					     for (var y=0; y<vozes[seg-1].nota.length;y++) {
-						    if (trilha == vozes[seg-1].trilha[y]) {
-						    	if ((vozes[seg-1].duração[y] + vozes[seg-1].posição[y]) > segmento.tick) { var prolonga = true; } else { var prolonga = false; };
+					     for (var y=0; y<anterior.nota.length;y++) {
+						    if (trilha == anterior.trilha[y]) {
+						    	if ((anterior.duração[y] + anterior.posição[y]) > segmento.tick) { var prolonga = true; } else { var prolonga = false; };
 						    if (prolonga)  {
-						        vozes[seg].nota[voz] = vozes[seg-1].nota[y];
-	                  vozes[seg].tonal[voz] = vozes[seg-1].tonal[y];
-	                  vozes[seg].trilha[voz] = vozes[seg-1].trilha[y];
+						        vozes[seg].nota[voz] = anterior.nota[y];
+	                  vozes[seg].tonal[voz] = anterior.tonal[y];
+	                  vozes[seg].trilha[voz] = anterior.trilha[y];
 	                  vozes[seg].posição[voz] = segmento.tick;
-	                  vozes[seg].duração[voz] = vozes[seg-1].duração[y] - (segmento.tick - vozes[seg-1].posição[y]);
-	                  vozes[seg].objeto[voz] = vozes[seg-1].objeto[y];
+	                  vozes[seg].duração[voz] = anterior.duração[y] - (segmento.tick - anterior.posição[y]);
+	                  vozes[seg].objeto[voz] = anterior.objeto[y];
 								    vozes[seg].ligadura[voz] = true;
 
 						        voz++;
@@ -258,6 +259,7 @@ function carregarNotas() {
               };
 
               if (carregou) {
+                 anterior = vozes[seg];
                  var menorDura = 0;
                  for (var i=1;i<vozes[seg].nota.length;i++) {
                  	 if (vozes[seg].duração[i] < vozes[seg].duração[menorDura]) { menorDura =  i};
